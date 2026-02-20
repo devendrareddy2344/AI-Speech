@@ -44,9 +44,23 @@ python -m venv venv
 # Activate venv
 .\venv\Scripts\Activate
 
-# Install dependencies (Pins versions to avoid Protobuf/Torch conflicts)
+# Install dependencies
 pip install -r requirements.txt
 ```
+
+### 🐳 1b. Docker Alternative (Recommended for Reproducibility)
+To avoid manual dependency conflicts and ensure `ffmpeg` is properly configured:
+```bash
+# Build the Docker image
+docker build -t hindi-asr-app .
+
+# Run a specific module (e.g., Task 4 Consensus)
+docker run hindi-asr-app python q4_lattice_wer/smart_wer.py
+
+# Run interactively
+docker run -it hindi-asr-app /bin/bash
+```
+
 
 ### 2. Task 1: ASR Fine-tuning (Whisper-Small)
 This task focuses on adapting OpenAI's Whisper model to Hindi conversational data.
